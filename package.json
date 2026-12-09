@@ -106,8 +106,10 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "@opentelemetry/core": "2.12.1",
-    "js-yaml": "5.5.0"
+    "@opentelemetry/core": "3.1.1",
+    "glob@10 || 13": "^14.0.7",
+    "js-yaml": "5.5.0",
+    "minimatch@10 || 11": "^11.0.10"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
