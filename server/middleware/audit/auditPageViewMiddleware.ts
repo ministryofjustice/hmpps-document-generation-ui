@@ -14,14 +14,20 @@ export const auditPageViewMiddleware =
     }
 
     // function to collect audit event details at the end of the call
-    res.getPageViewEvent = (isAttempt: boolean) => ({
-      ...res.locals.auditEvent,
-      details: {
-        ...res.locals?.auditEvent?.details,
-        activeCaseLoadId: res.locals.user.getActiveCaseloadId(),
-      },
-      what: isAttempt ? 'PAGE_VIEW_ACCESS_ATTEMPT' : 'PAGE_VIEW',
-    })
+    res.getPageViewEvent = (isAttempt: boolean) => {
+      const pageNameSuffix = res.locals?.auditEvent?.details?.pageName
+        ? `__${res.locals?.auditEvent?.details?.pageName}`
+        : ''
+
+      return {
+        ...res.locals.auditEvent,
+        details: {
+          ...res.locals?.auditEvent?.details,
+          activeCaseLoadId: res.locals.user.getActiveCaseloadId(),
+        },
+        what: isAttempt ? `PAGE_VIEW_ACCESS_ATTEMPT${pageNameSuffix}` : `PAGE_VIEW${pageNameSuffix}`,
+      }
+    }
 
     // util functions to update audit event details in the Request handlers
     res.setAuditDetails = {
