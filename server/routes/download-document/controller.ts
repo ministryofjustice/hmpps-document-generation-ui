@@ -28,6 +28,10 @@ export class DownloadDocumentController {
         .find(({ code }) => code === 'PRISON')
         ?.variables.find(({ code }) => code === 'prsnPhone' || code === 'prsnEmailFax')
 
+    if (req.query['prisonNumber']) {
+      res.setAuditDetails.prisonNumber(req.query['prisonNumber'])
+    }
+
     res.render('download-document/view', {
       backUrl: backTo?.url ?? `/generate-document/${req.params.id}?${new URLSearchParams(req.query).toString()}`,
       homeUrl,
